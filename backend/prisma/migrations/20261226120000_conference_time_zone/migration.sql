@@ -1,0 +1,1 @@
+ALTER TABLE "conferences" ADD COLUMN "time_zone" VARCHAR(64) NOT NULL DEFAULT 'Europe/Zagreb';

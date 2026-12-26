@@ -272,7 +272,19 @@ exports.getMyPapers = async (req, res) => {
           { paper_authors_paper_authors_paper_idTopapers: { some: { user_id: userId } } },
         ],
       },
-      include: { conferences: { select: { id: true, name: true } } },
+            include: {
+        conferences: {
+          select: {
+            id: true,
+            name: true,
+            submission_deadline: true,
+            review_deadline: true,
+            notification_deadline: true,
+            final_deadline: true,
+            time_zone: true,
+          },
+        },
+      },
       orderBy: { id: "desc" },
     });
 

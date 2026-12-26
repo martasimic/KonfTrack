@@ -28,7 +28,8 @@ exports.getOpenConferences = async (req, res) => {
         endDate: k.end_date,
         topics: razdvojiTeme(k.topics),
         submissionDeadline: k.submission_deadline,
-        maxPages: k.max_pages,
+                maxPages: k.max_pages,
+                timeZone: k.time_zone,
       })),
     );
   } catch (error) {

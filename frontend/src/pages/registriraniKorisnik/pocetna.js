@@ -46,10 +46,10 @@ async function ucitaj() {
   });
   if (sKonf.length > 0) {
     const k = sKonf[sKonf.length - 1].conference;
-    postavi("datumPredaja", datum(k.submission_deadline));
-    postavi("datumRecenzije", datum(k.review_deadline));
-    postavi("datumObavijest", datum(k.notification_deadline));
-    postavi("datumKonacne", datum(k.final_deadline));
+        postavi("datumPredaja", formatRok(k.submission_deadline, k.time_zone));
+    postavi("datumRecenzije", formatRok(k.review_deadline, k.time_zone));
+    postavi("datumObavijest", formatRok(k.notification_deadline, k.time_zone));
+    postavi("datumKonacne", formatRok(k.final_deadline, k.time_zone));
   }
 }
 

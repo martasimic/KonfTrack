@@ -107,10 +107,9 @@ function osvjeziTeme() {
   konfInfo.textContent =
     (k.location ? k.location + " · " : "") +
     "Rok za predaju: " +
-    formatDatuma(k.submissionDeadline) +
+    formatRok(k.submissionDeadline, k.timeZone) +
     (k.maxPages ? " · najviše " + k.maxPages + " stranica" : "");
 }
-
 konfSelect.addEventListener("change", osvjeziTeme);
 
 //koautori i autor za kontakt
