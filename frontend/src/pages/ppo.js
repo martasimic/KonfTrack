@@ -3,6 +3,9 @@ const izbor = document.getElementById("konferencija");
 const sadrzaj = document.getElementById("sadrzaj");
 const ulogeTijelo = document.getElementById("ulogeTijelo");
 const pozivniceTijelo = document.getElementById("pozivniceTijelo");
+const objavaStatus = document.getElementById("objavaStatus");
+const objaviGumb = document.getElementById("objaviGumb");
+let popisKonferencija = [];
 
 const NAZIVI_ULOGA = {
   chair: "Predsjednik",
@@ -76,7 +79,48 @@ function praznoStanje(tijelo, tekst, stupaca) {
 }
 
 const konferencijaId = () => izbor.value;
+function odabranaKonferencija() {
+  return popisKonferencija.find((x) => String(x.id) === konferencijaId());
+}
 
+function osvjeziObjavu() {
+  const k = odabranaKonferencija();
+  if (!k) return;
+
+  if (k.published) {
+    objavaStatus.textContent =
+      "Konferencija je objavljena i vidljiva na javnoj stranici.";
+    objaviGumb.textContent = "Povuci objavu";
+  } else if (k.status !== "approved") {
+    objavaStatus.textContent =
+      "Konferenciju još mora odobriti administrator, pa je nije moguće objaviti.";
+    objaviGumb.textContent = "Objavi";
+  } else {
+    objavaStatus.textContent =
+      "Konferencija još nije objavljena. Neregistrirani korisnici je ne vide.";
+    objaviGumb.textContent = "Objavi";
+  }
+  objaviGumb.disabled = !k.published && k.status !== "approved";
+}
+
+objaviGumb.addEventListener("click", async () => {
+  const k = odabranaKonferencija();
+  if (!k) return;
+  try {
+    const odgovor = await api(`/api/conferences/${k.id}/publish`, {
+      method: "PATCH",
+      body: JSON.stringify({ published: !k.published }),
+    });
+    k.published = odgovor.published;
+    osvjeziObjavu();
+    prikaziPoruku(
+      k.published ? "Konferencija je objavljena." : "Objava je povučena.",
+      "success",
+    );
+  } catch (e) {
+    prikaziPoruku(e.message, "error");
+  }
+});
 async function izvrsi(fn, uspjeh) {
   try {
     await fn();
@@ -183,6 +227,7 @@ document.getElementById("dodijeliGumb").addEventListener("click", () => {
 });
 
 izbor.addEventListener("change", () => {
+  osvjeziObjavu();
   prikaziPoruku("");
   ucitajKonferenciju().catch((e) => prikaziPoruku(e.message, "error"));
 });
@@ -201,7 +246,7 @@ izbor.addEventListener("change", () => {
       opcija.textContent = "Predsjednik programskog odbora";
       document.getElementById("ulogaVrsta").append(opcija);
     }
-
+    popisKonferencija = konferencije;
     if (!konferencije.length) {
       prikaziPoruku("Nema konferencija kojima upravljate.", "error");
       return;
@@ -213,6 +258,7 @@ izbor.addEventListener("change", () => {
       izbor.append(opcija);
     });
     sadrzaj.hidden = false;
+    osvjeziObjavu();
     await ucitajKonferenciju();
   } catch (e) {
     prikaziPoruku(e.message, "error");
