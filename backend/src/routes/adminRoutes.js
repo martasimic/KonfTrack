@@ -4,6 +4,8 @@ const router = express.Router();
 const adminController = require("../controllers/adminController");
 const requireLogin = require("../middleware/authMiddleware");
 const userModel = require("../models/userModel");
+const conferenceAdminController = require("../controllers/adminConferenceController");
+const { getViewUser } = require("../services/viewUserService");
 const { requireAdmin } = require("../middleware/roleMiddleware");
 
 // Stranice
@@ -60,5 +62,26 @@ router.patch(
   adminController.activateUser,
 );
 router.put("/api/admin/users/:id/admin", requireLogin, requireAdmin, adminController.setAdmin);
+
+// ---------- Konferencije: odobravanje i imenovanje predsjednika (F-004) ----------
+router.get("/admin/konferencije", requireLogin, requireAdmin, async (req, res) => {
+  const korisnik = await getViewUser(req.userId);
+  res.render("admin-konferencije", { korisnik, aktivno: "admin-konferencije" });
+});
+
+router.get("/api/admin/conferences", requireLogin, requireAdmin, conferenceAdminController.list);
+router.post("/api/admin/conferences", requireLogin, requireAdmin, conferenceAdminController.create);
+router.patch(
+  "/api/admin/conferences/:id/status",
+  requireLogin,
+  requireAdmin,
+  conferenceAdminController.changeStatus,
+);
+router.put(
+  "/api/admin/conferences/:id/chair",
+  requireLogin,
+  requireAdmin,
+  conferenceAdminController.setChair,
+);
 
 module.exports = router;
