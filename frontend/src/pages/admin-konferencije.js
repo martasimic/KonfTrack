@@ -170,6 +170,8 @@ async function ucitaj() {
 document.getElementById("dodajGumb").addEventListener("click", () => {
   const naziv = document.getElementById("novaNaziv");
   const mjesto = document.getElementById("novaMjesto");
+  const pocetak = document.getElementById("novaPocetak");
+  const kraj = document.getElementById("novaKraj");
   if (!naziv.value.trim())
     return prikaziPoruku("Naziv konferencije je obavezan.", "error");
   izvrsi(
@@ -179,10 +181,14 @@ document.getElementById("dodajGumb").addEventListener("click", () => {
         body: JSON.stringify({
           name: naziv.value.trim(),
           location: mjesto.value.trim(),
+          startDate: pocetak.value,
+          endDate: kraj.value,
         }),
       }).then(() => {
         naziv.value = "";
         mjesto.value = "";
+        pocetak.value = "";
+        kraj.value = "";
       }),
     "Konferencija je dodana i čeka odobrenje.",
   );
