@@ -16,6 +16,8 @@ router.get(
   requireConferenceRole("chair"),
   roleController.list,
 );
+router.get("/public", conferenceController.getPublicConferences);
+router.get("/public/:id", conferenceController.getPublicConference);
 router.post(
   "/:conferenceId/roles",
   requireLogin,
@@ -28,5 +30,10 @@ router.delete(
   requireConferenceRole("chair"),
   roleController.revoke,
 );
-
+router.patch(
+  "/:conferenceId/publish",
+  requireLogin,
+  requireConferenceRole("chair"),
+  conferenceController.setPublished,
+);
 module.exports = router;

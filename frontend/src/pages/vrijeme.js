@@ -24,3 +24,12 @@ function formatRok(iso, zonaKonferencije) {
   if (kodKonferencije === kodKorisnika) return kodKonferencije;
   return kodKonferencije + " (kod vas: " + kodKorisnika + ")";
 }
+function formatDatum(iso) {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleDateString("hr-HR", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "numeric",
+    year: "numeric",
+  });
+}

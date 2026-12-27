@@ -16,7 +16,7 @@ exports.myChaired = async (req, res) => {
         };
     const conferences = await prisma.conferences.findMany({
       where,
-      select: { id: true, name: true },
+            select: { id: true, name: true, published: true, status: true },
       orderBy: { id: "asc" },
     });
     res.json(conferences);

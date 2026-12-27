@@ -37,6 +37,7 @@ model conferences {
   sections              sections[]
   conference_roles      conference_roles[]
   time_zone             String              @default("Europe/Zagreb") @db.VarChar(64)
+  published             Boolean             @default(false)
 }
 
 model email_templates {

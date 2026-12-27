@@ -76,6 +76,9 @@ app.get("/program", (req, res) => {
     sekcije: mockSekcije,
   });
 });
+app.get("/konferencije/:id", (req, res) => {
+  res.render("neregistriraniKorisnik/konferencija");
+});
 
 // Auth rute
 app.use("/", authRoutes);

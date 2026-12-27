@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/neregistriraniKorisnik/index.css" />
+    <title>Konferencija – KonfTrack</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+  </head>
+  <body>
+    <div class="stranica">
+      <aside class="sidebar">
+        <div class="sidebar-vrh">
+          <a href="/"><img src="/assets/logo.png" alt="KonfTrack Logo" class="logo" /></a>
+        </div>
+        <div class="sidebar-sredina">
+          <ul>
+            <li><a href="/">Početna</a></li>
+            <li><a href="/login">Predaja Rada</a></li>
+            <li><a href="/program">Program Konferencije</a></li>
+          </ul>
+        </div>
+        <a href="/login" class="prijava">Prijava/Registracija</a>
+      </aside>
+
+      <main class="sadrzaj sadrzaj-jedan">
+        <header class="zaglavlje">
+          <h1 id="naziv">Konferencija</h1>
+          <p id="podnaslov"></p>
+        </header>
+
+        <p id="poruka" class="poruka">Učitavanje…</p>
+
+        <section class="programKartica konf-sekcija" hidden>
+          <h2>Poziv na predaju radova</h2>
+          <p id="poziv"></p>
+          <a href="/login" class="kartica-poveznica">Prijava i predaja rada →</a>
+        </section>
+
+        <section class="programKartica konf-sekcija" hidden>
+          <h2>Teme</h2>
+          <ul id="teme"></ul>
+        </section>
+
+        <section class="vazniDatumi konf-sekcija" hidden>
+          <h2>Važni datumi</h2>
+          <ul>
+            <li><span>Predaja radova</span><strong id="rokPredaja"></strong></li>
+            <li><span>Recenzije</span><strong id="rokRecenzije"></strong></li>
+            <li><span>Obavijest autorima</span><strong id="rokObavijest"></strong></li>
+            <li><span>Predaja konačnih verzija</span><strong id="rokKonacne"></strong></li>
+          </ul>
+        </section>
+
+        <section class="programKartica konf-sekcija" hidden>
+          <h2>Program</h2>
+          <p id="programTekst" class="programNapomena"></p>
+          <a id="programLink" href="/program" class="kartica-poveznica" hidden>Pogledaj program →</a>
+        </section>
+      </main>
+    </div>
+    <script src="/vrijeme.js"></script>
+    <script src="/neregistriraniKorisnik/konferencija.js"></script>
+  </body>
+</html>
