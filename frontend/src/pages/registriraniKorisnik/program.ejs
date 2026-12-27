@@ -17,12 +17,12 @@
     <div class="table-wrap">
       <table class="table">
         <thead>
-          <tr>
-            <th>Sekcija</th>
-            <th>Dvorana</th>
-            <th>Termin</th>
-            <th>Predsjedavajući</th>
-          </tr>
+        <tr>
+              <td data-label="Sekcija"><%= s.naziv %></td>
+              <td data-label="Dvorana"><%= s.dvorana %></td>
+              <td data-label="Termin"><%= s.termin %></td>
+              <td data-label="Predsjedavajući"><%= s.predsjedavajuci %></td>
+            </tr>
         </thead>
         <tbody>
           <% sekcije.forEach(s => { %>

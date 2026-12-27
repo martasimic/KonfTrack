@@ -1,7 +1,8 @@
 const tijelo = document.getElementById("radoviTijelo");
 
-function dodajCeliju(red, tekst) {
+function dodajCeliju(red, tekst, label) {
   const td = document.createElement("td");
+  td.dataset.label = label;
   td.textContent = tekst;
   red.appendChild(td);
 }
@@ -62,17 +63,17 @@ async function ucitajRadove() {
 
     for (const p of data.papers) {
       const red = document.createElement("tr");
-      dodajCeliju(red, p.title);
-      dodajCeliju(red, p.conference ? p.conference.name : "");
-      dodajCeliju(red, p.topic || "");
+      dodajCeliju(red, p.title, "Naslov");
+      dodajCeliju(red, p.conference ? p.conference.name : "", "Konferencija");
+      dodajCeliju(red, p.topic || "", "Tema");
 
       const siroviDatum = p.createdAt || p.created_at || p.submitted_at;
       const formatiraniDatum = siroviDatum
         ? new Date(siroviDatum).toLocaleDateString("hr-HR")
         : "—";
-      dodajCeliju(red, formatiraniDatum);
+      dodajCeliju(red, formatiraniDatum, "Datum predaje");
 
-      dodajCeliju(red, p.status);
+      dodajCeliju(red, p.status, "Stanje");
 
       const tdGumb = document.createElement("td");
       const gumb = document.createElement("button");

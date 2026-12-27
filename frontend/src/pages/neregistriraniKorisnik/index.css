@@ -263,6 +263,12 @@ h4 {
 [hidden] {
   display: none !important;
 }
+.vazniDatumi li {
+  flex-wrap: wrap;
+}
+.vazniDatumi li strong {
+  text-align: right;
+}
 /* ---------- responzivno ---------- */
 @media (max-width: 1000px) {
   .sadrzaj {
