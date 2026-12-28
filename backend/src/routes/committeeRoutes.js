@@ -46,7 +46,11 @@ router.delete(
 
 router.get("/api/conferences/:conferenceId/decisions", ...chair, committeeController.decisions);
 router.get("/api/conferences/:conferenceId/statistics", ...chair, committeeController.statistics);
-
+router.post(
+  "/api/conferences/:conferenceId/papers/:paperId/decision",
+  ...chair,
+  committeeController.decide,
+);
 // ---------- Recenzent ----------
 router.get(
   "/api/conferences/:conferenceId/my-reviews",

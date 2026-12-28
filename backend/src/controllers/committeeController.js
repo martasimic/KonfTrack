@@ -2,7 +2,8 @@ const prisma = require("../config/prisma");
 
 // Razlika najvišeg i najnižeg ocjene od koje se rad označava kao "neslaganje" (ljestvica −3…+3)
 const PRAG_NESLAGANJA = 3;
-
+const ODLUKE = ["accepted", "revision_needed", "rejected"];
+const NE_MOZE_ODLUCITI = ["draft", "withdrawn", "final_submitted", "in_program"];
 // GET /api/me/chaired-conferences – konferencije kojima korisnik upravlja (admin vidi sve)
 exports.myChaired = async (req, res) => {
   try {
@@ -57,7 +58,42 @@ exports.decisions = async (req, res) => {
     res.status(500).json({ error: "Greška pri dohvatu odluka." });
   }
 };
+// POST /api/conferences/:conferenceId/papers/:paperId/decision  (predsjednik)
+// body: { "decision": "accepted" | "revision_needed" | "rejected" }
+exports.decide = async (req, res) => {
+  try {
+    const paperId = Number(req.params.paperId);
+    const { decision } = req.body;
 
+    if (!Number.isInteger(paperId)) {
+      return res.status(400).json({ error: "Neispravan ID rada." });
+    }
+    if (!ODLUKE.includes(decision)) {
+      return res
+        .status(400)
+        .json({ error: "Odluka mora biti accepted, revision_needed ili rejected." });
+    }
+
+    const paper = await prisma.papers.findUnique({ where: { id: paperId } });
+    if (!paper || paper.conference_id !== req.conferenceId) {
+      return res.status(404).json({ error: "Rad nije pronađen na ovoj konferenciji." });
+    }
+    if (NE_MOZE_ODLUCITI.includes(paper.status)) {
+      return res.status(409).json({
+        error: "Za rad u stanju '" + paper.status + "' nije moguće donijeti odluku.",
+      });
+    }
+
+    const azuriran = await prisma.papers.update({
+      where: { id: paper.id },
+      data: { status: decision },
+    });
+    res.json({ paperId: azuriran.id, status: azuriran.status });
+  } catch (error) {
+    console.error("Greška pri donošenju odluke:", error);
+    res.status(500).json({ error: "Greška pri donošenju odluke." });
+  }
+};
 // GET /api/conferences/:conferenceId/my-reviews  (recenzent)
 // Odgovor namjerno ne sadrži autore ni putanje datoteka: nazivi datoteka mogu otkriti identitet.
 exports.myReviews = async (req, res) => {
