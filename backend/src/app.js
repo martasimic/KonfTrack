@@ -69,12 +69,17 @@ app.get("/", (req, res) => {
   res.render("neregistriraniKorisnik/index");
 });
 
-const mockSekcije = require("./data/mockSekcije");
+const { dohvatiProgram } = require("./services/programService");
 
-app.get("/program", (req, res) => {
-  res.render("neregistriraniKorisnik/program", {
-    sekcije: mockSekcije,
-  });
+app.get("/program", async (req, res) => {
+  try {
+    res.render("neregistriraniKorisnik/program", {
+      sekcije: await dohvatiProgram(),
+    });
+  } catch (error) {
+    console.error("Greška pri dohvatu programa:", error);
+    res.status(500).send("Greška pri dohvatu programa.");
+  }
 });
 app.get("/konferencije/:id", (req, res) => {
   res.render("neregistriraniKorisnik/konferencija");
