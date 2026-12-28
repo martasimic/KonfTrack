@@ -1,5 +1,5 @@
 const userModel = require("../models/userModel");
-const mockSekcije = require("../data/mockSekcije");
+const { dohvatiProgram } = require("../services/programService");
 const { signToken } = require("../services/tokenService");
 const conferenceModel = require("../models/conferenceModel");
 const roleService = require("../services/roleService");
@@ -150,11 +150,16 @@ exports.program = async (req, res) => {
   const korisnik = await dohvatiKorisnika(req);
   if (!korisnik) return res.redirect("/login");
 
-  res.render("registriraniKorisnik/program", {
-    korisnik,
-    sekcije: mockSekcije,
-    aktivno: "program",
-  });
+  try {
+    res.render("registriraniKorisnik/program", {
+      korisnik,
+      sekcije: await dohvatiProgram(),
+      aktivno: "program",
+    });
+  } catch (error) {
+    console.error("Greška pri dohvatu programa:", error);
+    res.status(500).send("Greška pri dohvatu programa.");
+  }
 };
 
 // UREĐIVANJE PROFILA
